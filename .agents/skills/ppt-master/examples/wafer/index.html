@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><meta charset="UTF-8"><title>硅片制造 · 工艺演示</title>
+<style>body{background:#081320;color:white;margin:3vh auto;width:min(94vw,110vh);font:18px sans-serif}canvas{width:100%}button,input{vertical-align:middle;padding:.6em;margin:4px;accent-color:#78e3f5}input{width:40%}</style>
+<canvas width="1360" height="850"></canvas>
+<button onclick="playClip('cutV')">切片</button><button onclick="playClip('planeV')">平坦化</button><button onclick="playClip(scene)">重播</button><input type="range" min="0" max="7" step=".01" aria-label="时间">
+<script>let scene='cutV',sx=1.7,ww=800,hh=500;</script><script src="art.js"></script>
+<script>
+const seek=document.querySelector('input');let raf;
+function playClip(which){
+ cancelAnimationFrame(raf);scene=which;seek.max=scene==='cutV'?7:6;
+ const start=performance.now();
+ function frame(){seek.value=(performance.now()-start)/1000;paint(+seek.value);if(+seek.value<+seek.max)raf=requestAnimationFrame(frame)}
+ frame()
+}
+seek.oninput=()=>{cancelAnimationFrame(raf);paint(+seek.value)};playClip(scene)
+</script></html>

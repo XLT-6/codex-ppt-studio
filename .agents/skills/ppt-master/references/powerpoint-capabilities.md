@@ -1,0 +1,25 @@
+## Authored Expression Range
+
+**Reference** — Native PowerPoint capabilities owned by PPT Master (syntax and boundaries live in the route and Executor references):
+
+- **Text** — Editable `<text>` frames; mixed non-positional `<tspan>` runs (independent fill, alpha, weight, size, italic, underline, strike, tracking, `baseline-shift="super|sub"`, inline `dx`); solid text outlines; gradient and single-image picture/texture text fills (`data-pptx-text-image-fill`); native bullets (`· • ● ▪ ■ ◆ ◇ ◦ ‣`); `xml:space="preserve"`; rotated text; text outer shadow or glow.
+- **Shapes, Drawing & Reuse** — Native primitives (`rect`, `roundRect`, `ellipse`, `line`); **187 Office presets** and unconnected native connectors (`preset_shape_svg.py` with `deg`/`%` adjustments, center `--rotate`, solid/gradient/pattern fill, solid/gradient/dash stroke, open-stroke markers, filter, `--as-clip-path`); **6 Boolean operations** (`shape_boolean_svg.py`: `union`/`combine`/`fragment`/`intersect`/`subtract`/`partition` on closed geometry or LTR glyph cutouts, plus `--as-clip-path`); freeform `<path>`/`<polygon>`/`<polyline>`; static same-document `<use>`/`<symbol>` reuse.
+- **Images & Pixel Derivatives** — Fit/fill/stretch (`meet`/`slice`/`none`, all 9 alignments), image opacity, shadow/glow, single-contour shape clipping (`<clipPath>`), addressable multi-window nested crops, transparent AI illustration/icon/lettering sheets (`slice_images.py`), animated `.gif` (`image_gen.py`), registered RGBA layers, and deterministic pre-authoring pixel derivatives via `image_treat.py` (`--brightness`, `--contrast`, `--desaturate`, `--grayscale`, `--duotone`, `--blur`, `--fit`).
+- **Fills, Lines & Effects** — Solid/channel-alpha paint, linear and focal radial gradients, **54 DrawingML preset patterns** (`data-pptx-pattern` with fg/bg alpha), flat `p:bg` native background promotion, **10 preset/system dashes** plus custom dashes, caps/joins/`stroke-miterlimit`, `vector-effect="non-scaling-stroke"`, **5 native line-end markers** (`triangle`/`stealth`/`arrow`/`diamond`/`oval`), and native outer shadow or glow filters.
+- **Icons** — **12,027 bundled vector icons** across 5 libraries (`chunk-filled`, `tabler-filled`, `tabler-outline` stroke-width `1.5|2|3`, `phosphor-duotone`, `simple-icons` real brand marks) searched by meaning via `icon_sync.py search` and synced before drawing, plus custom multi-color `preserve-color` SVGs.
+- **Native Tables & Charts** — Visual SVG fallbacks plus opt-in PowerPoint-native editable objects (`--native-charts-and-tables`): `ppt-master.semantic-table.v2` (merges, per-side borders, rich paragraphs/runs, opacity, banding) and **22 Classic + ChartEx chart types** with embedded Excel workbooks (combo secondary axes, per-point labels/colors, hierarchy levels, waterfall subtotals, companion text).
+- **Formulas & Hyperlinks** — Always-native editable Office Math (OMML) from Microsoft 365 LaTeX and `mhchem` chemistry (inline `<tspan data-pptx-inline-formula>` or block `<g data-pptx-replace-with="formula">`); whole-object and inline click hyperlinks (`<a href>` external URIs and `#slide-N` jumps).
+- **Playback, Motion & Structure** — Speaker notes (`notes/`), **48 native slide transitions** (including deterministic `morph` pairing), **203 object animation presets** (entrance, emphasis, motion path, exit; multi-beat `effects[]`; `trigger_shape` click-to-reveal), auto-advance/kiosk looping, synced sound cues (`sound_sync.py`), recorded narration audio/MP4, and explicit `flat` vs `structured` (`p:sldMaster`/`p:sldLayout`/`p:ph`) or round-trip `Edit Native PPTX` packaging.
+
+## Vocabulary (Disambiguated Terms)
+
+| Term | Meaning |
+|---|---|
+| **Reference** vs **`(binding)`** | A Reference is a starting sketch the executing role adapts freely without upstream repair; `(binding)` requires literal adherence. |
+| **`Relationships` / Topology decision** | §IX `Relationships` names semantic units and source-stated `order` / `link` / `parent` / `membership` / `contrast` / `overlap` (or `none`). Topology decision (`topology=yes\|no`) decides whether geometry must carry them — unrelated to `pptx_structure.mode`. |
+| **`pptx_structure.mode`** | `flat` (all objects Slide-local) or `structured` (Master/Layout/slot packaging); never information structure. |
+| **`Composition` / `Image pattern` / `Layout`** | `Composition` = §IX macro-composition Reference; `Image pattern` = optional §VIII image hint; `Layout` = PowerPoint Layout under a Master or the Layout template kind. |
+| **Carrier / `data-pptx-carrier`** | Carrier = what a page unit sits in (device, image, native shape); `data-pptx-carrier` = structured-slot XML attribute. The **carrier receipt** (`[CARRIERS]`) is the checker's per-page summary. |
+| **Sheet / slice / plate** | Sheet = multi-element generated image on transparent/chroma ground; slice = one cut element; plate = full-canvas registered layer of disjoint objects. |
+| **Mode** | Always qualified: communication `mode`, reading mode (`consumption_mode`), `generation_mode` (`continuous`/`split`), `pptx_structure.mode`, `replication_mode`. |
+

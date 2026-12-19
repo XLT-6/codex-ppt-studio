@@ -1,0 +1,4 @@
+interface:
+  display_name: "批量并发生图"
+  short_description: "用订阅内置生图并行生成独立图片，自动验图、补跑、命名并保存"
+  default_prompt: "用 $batch-imagegen 并发生成 10 张同系列的方形陶瓷产品图，每张是不同器物。"
